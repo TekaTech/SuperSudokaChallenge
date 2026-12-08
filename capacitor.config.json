@@ -1,0 +1,6 @@
+{
+  "appId": "com.challenge.sudoku",
+  "appName": "挑戰吧",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

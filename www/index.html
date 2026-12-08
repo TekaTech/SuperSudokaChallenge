@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="icon.png" type="image/png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.png" type="image/png">
 <meta name="theme-color" content="#3A6EA5">
 <style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
 [data-safe-area-inset-root]::before {
@@ -92,7 +92,7 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>React Artifact</title>
+  <title>挑戰吧 — 超難數獨</title>
   <style>*, ::before, ::after {
   --tw-border-spacing-x: 0;
   --tw-border-spacing-y: 0;
@@ -1334,8 +1334,53 @@ button {
   }
 }
 </style>
+
+<style>
+#startMenuOverlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;background:rgba(15,27,45,0.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s}
+#startMenuOverlay.show{opacity:1;pointer-events:auto}
+#startMenuCard{width:min(92vw,400px);background:var(--surface);border-radius:24px;box-shadow:0 20px 60px rgba(15,48,79,0.25);padding:28px 24px;transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.34,1.56,.64,1);text-align:center}
+#startMenuOverlay.show #startMenuCard{transform:translateY(0) scale(1)}
+#menuLogo{width:64px;height:64px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,#3A6EA5,#7DB4F5);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:22px}
+.menuTitle{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.menuSub{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.menuInfo{font-size:12px;background:var(--surface-2);border-radius:12px;padding:10px 14px;margin-bottom:18px;color:var(--ink);font-weight:700}
+.menuBtn{width:100%;height:50px;border-radius:999px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .15s;border:none;outline:none}
+.btnContinue{background:var(--primary);color:white;box-shadow:0 8px 20px rgba(58,110,165,.35);animation:pulse 2s infinite}
+.btnContinue:disabled{background:var(--line);color:var(--muted);animation:none}
+.btnNew{background:var(--surface-2);color:var(--ink);border:2px solid var(--line)}
+.btnExtreme{background:linear-gradient(135deg,#FF7A45,#E53935);color:white;box-shadow:0 8px 20px rgba(229,57,53,.35)}
+@keyframes pulse{0%,100%{box-shadow:0 8px 20px rgba(58,110,165,.35)}50%{box-shadow:0 12px 28px rgba(58,110,165,.5)}}
+.menuGap{height:12px}
+.confirmOverlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.25s}
+.confirmOverlay.show{opacity:1;pointer-events:auto}
+.confirmCard{background:var(--surface);border-radius:16px;padding:20px;width:min(88vw,320px);text-align:center}
+</style>
 </head>
 <body>
+<div id="startMenuOverlay">
+  <div id="startMenuCard">
+    <div id="menuLogo">挑戰</div>
+    <div class="menuTitle">歡迎回來！</div>
+    <div class="menuSub" id="menuSub">偵測到之前的遊戲進度</div>
+    <div class="menuInfo" id="menuInfo">準備開始挑戰</div>
+    <button class="menuBtn btnContinue" id="btnContinue"><span>▶️</span> 繼續遊戲</button>
+    <div class="menuGap"></div>
+    <button class="menuBtn btnNew" id="btnNew">🎮 新遊戲</button>
+    <div class="menuGap"></div>
+    <button class="menuBtn btnExtreme" id="btnExtreme">🔥 挑戰極限</button>
+  </div>
+</div>
+<div class="confirmOverlay" id="confirmOverlay">
+  <div class="confirmCard">
+    <div style="font-weight:900;color:var(--ink);margin-bottom:8px" id="confirmTitle">確定要開始新遊戲？</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px" id="confirmDesc">目前進度會被覆蓋</div>
+    <div style="display:flex;gap:10px">
+      <button id="confirmCancel" style="flex:1;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;color:var(--ink)">取消</button>
+      <button id="confirmOk" style="flex:1;height:44px;border-radius:999px;border:none;background:var(--primary);font-weight:800;color:white">確定</button>
+    </div>
+  </div>
+</div>
+
   <div id="root"></div>
   
   <script type="module">var Vd=Object.create;var{getPrototypeOf:Bd,defineProperty:Uu,getOwnPropertyNames:Ad}=Object;var Wd=Object.prototype.hasOwnProperty;var Ze=(e,n,t)=>{t=e!=null?Vd(Bd(e)):{};let r=n||!e||!e.__esModule?Uu(t,"default",{value:e,enumerable:!0}):t;for(let l of Ad(e))if(!Wd.call(r,l))Uu(r,l,{get:()=>e[l],enumerable:!0});return r};var rl=(e,n)=>()=>(n||e((n={exports:{}}).exports,n),n.exports);var Hd=(e,n)=>{for(var t in n)Uu(e,t,{get:n[t],enumerable:!0,configurable:!0,set:(r)=>n[t]=()=>r})};var Kd=(e,n)=>()=>(e&&(n=e(e=0)),n);var Fn=rl((ip)=>{var Lt=Symbol.for("react.element"),Yd=Symbol.for("react.portal"),Xd=Symbol.for("react.fragment"),Zd=Symbol.for("react.strict_mode"),Gd=Symbol.for("react.profiler"),Jd=Symbol.for("react.provider"),qd=Symbol.for("react.context"),jd=Symbol.for("react.forward_ref"),bd=Symbol.for("react.suspense"),ep=Symbol.for("react.memo"),np=Symbol.for("react.lazy"),Pa=Symbol.iterator;function tp(e){if(e===null||typeof e!=="object")return null;return e=Pa&&e[Pa]||e["@@iterator"],typeof e==="function"?e:null}var Ta={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},xa=Object.assign,Fa={};function jn(e,n,t){this.props=e,this.context=n,this.refs=Fa,this.updater=t||Ta}jn.prototype.isReactComponent={};jn.prototype.setState=function(e,n){if(typeof e!=="object"&&typeof e!=="function"&&e!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,e,n,"setState")};jn.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,"forceUpdate")};function Da(){}Da.prototype=jn.prototype;function Qu(e,n,t){this.props=e,this.context=n,this.refs=Fa,this.updater=t||Ta}var Vu=Qu.prototype=new Da;Vu.constructor=Qu;xa(Vu,jn.prototype);Vu.isPureReactComponent=!0;var Na=Array.isArray,Ra=Object.prototype.hasOwnProperty,Bu={current:null},Oa={key:!0,ref:!0,__self:!0,__source:!0};function Ma(e,n,t){var r,l={},u=null,o=null;if(n!=null)for(r in n.ref!==void 0&&(o=n.ref),n.key!==void 0&&(u=""+n.key),n)Ra.call(n,r)&&!Oa.hasOwnProperty(r)&&(l[r]=n[r]);var i=arguments.length-2;if(i===1)l.children=t;else if(1<i){for(var a=Array(i),f=0;f<i;f++)a[f]=arguments[f+2];l.children=a}if(e&&e.defaultProps)for(r in i=e.defaultProps,i)l[r]===void 0&&(l[r]=i[r]);return{$$typeof:Lt,type:e,key:u,ref:o,props:l,_owner:Bu.current}}function rp(e,n){return{$$typeof:Lt,type:e.type,key:n,ref:e.ref,props:e.props,_owner:e._owner}}function Au(e){return typeof e==="object"&&e!==null&&e.$$typeof===Lt}function lp(e){var n={"=":"=0",":":"=2"};return"$"+e.replace(/[=:]/g,function(t){return n[t]})}var za=/\/+/g;function $u(e,n){return typeof e==="object"&&e!==null&&e.key!=null?lp(""+e.key):n.toString(36)}function ul(e,n,t,r,l){var u=typeof e;if(u==="undefined"||u==="boolean")e=null;var o=!1;if(e===null)o=!0;else switch(u){case"string":case"number":o=!0;break;case"object":switch(e.$$typeof){case Lt:case Yd:o=!0}}if(o)return o=e,l=l(o),e=r===""?"."+$u(o,0):r,Na(l)?(t="",e!=null&&(t=e.replace(za,"$&/")+"/"),ul(l,n,t,"",function(f){return f})):l!=null&&(Au(l)&&(l=rp(l,t+(!l.key||o&&o.key===l.key?"":(""+l.key).replace(za,"$&/")+"/")+e)),n.push(l)),1;if(o=0,r=r===""?".":r+":",Na(e))for(var i=0;i<e.length;i++){u=e[i];var a=r+$u(u,i);o+=ul(u,n,t,a,l)}else if(a=tp(e),typeof a==="function")for(e=a.call(e),i=0;!(u=e.next()).done;)u=u.value,a=r+$u(u,i++),o+=ul(u,n,t,a,l);else if(u==="object")throw n=String(e),Error("Objects are not valid as a React child (found: "+(n==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":n)+"). If you meant to render a collection of children, use an array instead.");return o}function ll(e,n,t){if(e==null)return e;var r=[],l=0;return ul(e,r,"","",function(u){return n.call(t,u,l++)}),r}function up(e){if(e._status===-1){var n=e._result;n=n(),n.then(function(t){if(e._status===0||e._status===-1)e._status=1,e._result=t},function(t){if(e._status===0||e._status===-1)e._status=2,e._result=t}),e._status===-1&&(e._status=0,e._result=n)}if(e._status===1)return e._result.default;throw e._result}var ce={current:null},ol={transition:null},op={ReactCurrentDispatcher:ce,ReactCurrentBatchConfig:ol,ReactCurrentOwner:Bu};function Ia(){throw Error("act(...) is not supported in production builds of React.")}ip.Children={map:ll,forEach:function(e,n,t){ll(e,function(){n.apply(this,arguments)},t)},count:function(e){var n=0;return ll(e,function(){n++}),n},toArray:function(e){return ll(e,function(n){return n})||[]},only:function(e){if(!Au(e))throw Error("React.Children.only expected to receive a single React element child.");return e}};ip.Component=jn;ip.Fragment=Xd;ip.Profiler=Gd;ip.PureComponent=Qu;ip.StrictMode=Zd;ip.Suspense=bd;ip.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=op;ip.act=Ia;ip.cloneElement=function(e,n,t){if(e===null||e===void 0)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+e+".");var r=xa({},e.props),l=e.key,u=e.ref,o=e._owner;if(n!=null){if(n.ref!==void 0&&(u=n.ref,o=Bu.current),n.key!==void 0&&(l=""+n.key),e.type&&e.type.defaultProps)var i=e.type.defaultProps;for(a in n)Ra.call(n,a)&&!Oa.hasOwnProperty(a)&&(r[a]=n[a]===void 0&&i!==void 0?i[a]:n[a])}var a=arguments.length-2;if(a===1)r.children=t;else if(1<a){i=Array(a);for(var f=0;f<a;f++)i[f]=arguments[f+2];r.children=i}return{$$typeof:Lt,type:e.type,key:l,ref:u,props:r,_owner:o}};ip.createContext=function(e){return e={$$typeof:qd,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},e.Provider={$$typeof:Jd,_context:e},e.Consumer=e};ip.createElement=Ma;ip.createFactory=function(e){var n=Ma.bind(null,e);return n.type=e,n};ip.createRef=function(){return{current:null}};ip.forwardRef=function(e){return{$$typeof:jd,render:e}};ip.isValidElement=Au;ip.lazy=function(e){return{$$typeof:np,_payload:{_status:-1,_result:e},_init:up}};ip.memo=function(e,n){return{$$typeof:ep,type:e,compare:n===void 0?null:n}};ip.startTransition=function(e){var n=ol.transition;ol.transition={};try{e()}finally{ol.transition=n}};ip.unstable_act=Ia;ip.useCallback=function(e,n){return ce.current.useCallback(e,n)};ip.useContext=function(e){return ce.current.useContext(e)};ip.useDebugValue=function(){};ip.useDeferredValue=function(e){return ce.current.useDeferredValue(e)};ip.useEffect=function(e,n){return ce.current.useEffect(e,n)};ip.useId=function(){return ce.current.useId()};ip.useImperativeHandle=function(e,n,t){return ce.current.useImperativeHandle(e,n,t)};ip.useInsertionEffect=function(e,n){return ce.current.useInsertionEffect(e,n)};ip.useLayoutEffect=function(e,n){return ce.current.useLayoutEffect(e,n)};ip.useMemo=function(e,n){return ce.current.useMemo(e,n)};ip.useReducer=function(e,n,t){return ce.current.useReducer(e,n,t)};ip.useRef=function(e){return ce.current.useRef(e)};ip.useState=function(e){return ce.current.useState(e)};ip.useSyncExternalStore=function(e,n,t){return ce.current.useSyncExternalStore(e,n,t)};ip.useTransition=function(){return ce.current.useTransition()};ip.version="18.3.1"});var Aa=rl((Kp)=>{function Hu(e,n){var t=e.length;e.push(n);e:for(;0<t;){var r=t-1>>>1,l=e[r];if(0<il(l,n))e[r]=n,e[t]=l,t=r;else break e}}function Re(e){return e.length===0?null:e[0]}function cl(e){if(e.length===0)return null;var n=e[0],t=e.pop();if(t!==n){e[0]=t;e:for(var r=0,l=e.length,u=l>>>1;r<u;){var o=2*(r+1)-1,i=e[o],a=o+1,f=e[a];if(0>il(i,t))a<l&&0>il(f,i)?(e[r]=f,e[a]=t,r=a):(e[r]=i,e[o]=t,r=o);else if(a<l&&0>il(f,t))e[r]=f,e[a]=t,r=a;else break e}}return n}function il(e,n){var t=e.sortIndex-n.sortIndex;return t!==0?t:e.id-n.id}if(typeof performance==="object"&&typeof performance.now==="function")Ku=performance,Kp.unstable_now=function(){return Ku.now()};else al=Date,Yu=al.now(),Kp.unstable_now=function(){return al.now()-Yu};var Ku,al,Yu,Ae=[],un=[],Hp=1,Pe=null,ue=3,dl=!1,Dn=!1,$t=!1,Ua=typeof setTimeout==="function"?setTimeout:null,$a=typeof clearTimeout==="function"?clearTimeout:null,La=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function Xu(e){for(var n=Re(un);n!==null;){if(n.callback===null)cl(un);else if(n.startTime<=e)cl(un),n.sortIndex=n.expirationTime,Hu(Ae,n);else break;n=Re(un)}}function Gu(e){if($t=!1,Xu(e),!Dn)if(Re(Ae)!==null)Dn=!0,qu(Ju);else{var n=Re(un);n!==null&&ju(Gu,n.startTime-e)}}function Ju(e,n){Dn=!1,$t&&($t=!1,$a(Qt),Qt=-1),dl=!0;var t=ue;try{Xu(n);for(Pe=Re(Ae);Pe!==null&&(!(Pe.expirationTime>n)||e&&!Ba());){var r=Pe.callback;if(typeof r==="function"){Pe.callback=null,ue=Pe.priorityLevel;var l=r(Pe.expirationTime<=n);n=Kp.unstable_now(),typeof l==="function"?Pe.callback=l:Pe===Re(Ae)&&cl(Ae),Xu(n)}else cl(Ae);Pe=Re(Ae)}if(Pe!==null)var u=!0;else{var o=Re(un);o!==null&&ju(Gu,o.startTime-n),u=!1}return u}finally{Pe=null,ue=t,dl=!1}}var pl=!1,sl=null,Qt=-1,Qa=5,Va=-1;function Ba(){return Kp.unstable_now()-Va<Qa?!1:!0}function Wu(){if(sl!==null){var e=Kp.unstable_now();Va=e;var n=!0;try{n=sl(!0,e)}finally{n?Ut():(pl=!1,sl=null)}}else pl=!1}var Ut;if(typeof La==="function")Ut=function(){La(Wu)};else if(typeof MessageChannel<"u")fl=new MessageChannel,Zu=fl.port2,fl.port1.onmessage=Wu,Ut=function(){Zu.postMessage(null)};else Ut=function(){Ua(Wu,0)};var fl,Zu;function qu(e){sl=e,pl||(pl=!0,Ut())}function ju(e,n){Qt=Ua(function(){e(Kp.unstable_now())},n)}Kp.unstable_IdlePriority=5;Kp.unstable_ImmediatePriority=1;Kp.unstable_LowPriority=4;Kp.unstable_NormalPriority=3;Kp.unstable_Profiling=null;Kp.unstable_UserBlockingPriority=2;Kp.unstable_cancelCallback=function(e){e.callback=null};Kp.unstable_continueExecution=function(){Dn||dl||(Dn=!0,qu(Ju))};Kp.unstable_forceFrameRate=function(e){0>e||125<e?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):Qa=0<e?Math.floor(1000/e):5};Kp.unstable_getCurrentPriorityLevel=function(){return ue};Kp.unstable_getFirstCallbackNode=function(){return Re(Ae)};Kp.unstable_next=function(e){switch(ue){case 1:case 2:case 3:var n=3;break;default:n=ue}var t=ue;ue=n;try{return e()}finally{ue=t}};Kp.unstable_pauseExecution=function(){};Kp.unstable_requestPaint=function(){};Kp.unstable_runWithPriority=function(e,n){switch(e){case 1:case 2:case 3:case 4:case 5:break;default:e=3}var t=ue;ue=e;try{return n()}finally{ue=t}};Kp.unstable_scheduleCallback=function(e,n,t){var r=Kp.unstable_now();switch(typeof t==="object"&&t!==null?(t=t.delay,t=typeof t==="number"&&0<t?r+t:r):t=r,e){case 1:var l=-1;break;case 2:l=250;break;case 5:l=1073741823;break;case 4:l=1e4;break;default:l=5000}return l=t+l,e={id:Hp++,callback:n,priorityLevel:e,startTime:t,expirationTime:l,sortIndex:-1},t>r?(e.sortIndex=t,Hu(un,e),Re(Ae)===null&&e===Re(un)&&($t?($a(Qt),Qt=-1):$t=!0,ju(Gu,t-r))):(e.sortIndex=l,Hu(Ae,e),Dn||dl||(Dn=!0,qu(Ju))),e};Kp.unstable_shouldYield=Ba;Kp.unstable_wrapCallback=function(e){var n=ue;return function(){var t=ue;ue=n;try{return e.apply(this,arguments)}finally{ue=t}}}});var ua={};Hd(ua,{version:()=>rd,unstable_renderSubtreeIntoContainer:()=>td,unstable_batchedUpdates:()=>nd,unmountComponentAtNode:()=>ed,render:()=>bc,hydrateRoot:()=>jc,hydrate:()=>qc,flushSync:()=>Jc,findDOMNode:()=>Gc,createRoot:()=>Zc,createPortal:()=>Xc,__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED:()=>Yc});function w(e){for(var n="https://reactjs.org/docs/error-decoder.html?invariant="+e,t=1;t<arguments.length;t++)n+="&args[]="+encodeURIComponent(arguments[t]);return"Minified React error #"+e+"; visit "+n+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}function Kn(e,n){kt(e,n),kt(e+"Capture",n)}function kt(e,n){fr[e]=n;for(e=0;e<n.length;e++)Zs.add(n[e])}function c0(e){if(So.call(Ha,e))return!0;if(So.call(Wa,e))return!1;if(f0.test(e))return Ha[e]=!0;return Wa[e]=!0,!1}function d0(e,n,t,r){if(t!==null&&t.type===0)return!1;switch(typeof n){case"function":case"symbol":return!0;case"boolean":if(r)return!1;if(t!==null)return!t.acceptsBooleans;return e=e.toLowerCase().slice(0,5),e!=="data-"&&e!=="aria-";default:return!1}}function p0(e,n,t,r){if(n===null||typeof n>"u"||d0(e,n,t,r))return!0;if(r)return!1;if(t!==null)switch(t.type){case 3:return!n;case 4:return n===!1;case 5:return isNaN(n);case 6:return isNaN(n)||1>n}return!1}function he(e,n,t,r,l,u,o){this.acceptsBooleans=n===2||n===3||n===4,this.attributeName=r,this.attributeNamespace=l,this.mustUseProperty=t,this.propertyName=e,this.type=n,this.sanitizeURL=u,this.removeEmptyString=o}function yi(e){return e[1].toUpperCase()}function vi(e,n,t,r){var l=le.hasOwnProperty(n)?le[n]:null;if(l!==null?l.type!==0:r||!(2<n.length)||n[0]!=="o"&&n[0]!=="O"||n[1]!=="n"&&n[1]!=="N")p0(n,t,l,r)&&(t=null),r||l===null?c0(n)&&(t===null?e.removeAttribute(n):e.setAttribute(n,""+t)):l.mustUseProperty?e[l.propertyName]=t===null?l.type===3?!1:"":t:(n=l.attributeName,r=l.attributeNamespace,t===null?e.removeAttribute(n):(l=l.type,t=l===3||l===4&&t===!0?"":""+t,r?e.setAttributeNS(r,n,t):e.setAttribute(n,t)))}function Vt(e){if(e===null||typeof e!=="object")return null;return e=Ka&&e[Ka]||e["@@iterator"],typeof e==="function"?e:null}function Xt(e){if(bu===void 0)try{throw Error()}catch(t){var n=t.stack.trim().match(/\n( *(at )?)/);bu=n&&n[1]||""}return`
@@ -1349,5 +1394,100 @@ Error generating stack: `+u.message+`
 </script>
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
+
+<script>
+(function(){
+  const SAVE_KEY = "tiaozhanba_save_v18_pure_local";
+  const SKIP_FLAG = "tiaozhanba_skip_menu_once";
+  let pendingAction = null;
+  function saveToLocal(){
+    try{
+      const levelInfo = document.getElementById('levelInfo') || document.querySelector('[class*=level]');
+      let level = 1;
+      if(levelInfo){ const m=levelInfo.textContent.match(/(\d+)/); if(m) level=parseInt(m[1]); }
+      const payload = JSON.stringify({level, timestamp: Date.now(), version:"1.8-noloop-fix"});
+      localStorage.setItem(SAVE_KEY, payload);
+    }catch(e){}
+  }
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(!raw) return null;
+      const data = JSON.parse(raw);
+      if(!data || typeof data.level !== 'number') throw new Error("Corrupt");
+      return data;
+    }catch(e){ try{ localStorage.removeItem(SAVE_KEY);}catch(e2){} return null; }
+  }
+  function startNewGameLogic(isExtreme){
+    console.log("[FIX] New Game - clearing memory to prevent loop, isExtreme", isExtreme);
+    try{
+      localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(SAVE_KEY+"_backup");
+      sessionStorage.setItem(SKIP_FLAG, isExtreme ? "extreme" : "new");
+      // Clear common sudoku keys that React app may use
+      const keysToClear = [];
+      for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.toLowerCase().includes("sudoku")) keysToClear.push(k); }
+      keysToClear.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+    }catch(e){}
+    location.reload();
+  }
+  function showMenu(){
+    try{
+      const skip = sessionStorage.getItem(SKIP_FLAG);
+      if(skip){
+        console.log("[FIX] Skip flag", skip, "- not showing menu, prevents loop");
+        sessionStorage.removeItem(SKIP_FLAG);
+        const newState = {level:1, isExtreme: skip==="extreme", timestamp: Date.now(), version:"1.8-noloop-fix"};
+        try{ localStorage.setItem(SAVE_KEY, JSON.stringify(newState)); }catch(e){}
+        return;
+      }
+    }catch(e){}
+    const overlay = document.getElementById('startMenuOverlay');
+    const menuInfo = document.getElementById('menuInfo');
+    const menuSub = document.getElementById('menuSub');
+    const btnContinue = document.getElementById('btnContinue');
+    const saved = loadState();
+    if(saved && saved.level){
+      const modeTxt = saved.isExtreme ? '🔥 極限模式' : '普通模式';
+      menuSub.textContent = '偵測到之前的遊戲進度';
+      menuInfo.textContent = '第 '+saved.level+' 關 · '+(saved.timerTxt||'進行中')+' · '+modeTxt;
+      btnContinue.disabled = false;
+    }else{
+      menuSub.textContent = '開始你的超難數獨挑戰';
+      menuInfo.textContent = '第 1 關開始 · 1000 關等你挑戰';
+      btnContinue.disabled = true;
+      btnContinue.style.opacity = '0.5';
+    }
+    setTimeout(function(){ overlay.classList.add('show'); }, 500);
+  }
+  function hideMenu(){ document.getElementById('startMenuOverlay').classList.remove('show'); }
+  function showConfirm(title, desc, onOk){
+    pendingAction = onOk;
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmDesc').textContent = desc;
+    document.getElementById('confirmOverlay').classList.add('show');
+  }
+  function hideConfirm(){ document.getElementById('confirmOverlay').classList.remove('show'); pendingAction = null; }
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(function(){
+      showMenu();
+      document.getElementById('btnContinue').addEventListener('click', function(){ if(this.disabled) return; hideMenu(); });
+      document.getElementById('btnNew').addEventListener('click', function(){
+        showConfirm('確定要開始新遊戲？', '目前進度會被覆蓋，繼續將會是新遊戲的繼續', function(){ hideConfirm(); hideMenu(); startNewGameLogic(false); });
+      });
+      document.getElementById('btnExtreme').addEventListener('click', function(){
+        showConfirm('挑戰極限模式？', '17-19 線索超難關卡，覆蓋目前進度', function(){ hideConfirm(); hideMenu(); startNewGameLogic(true); });
+      });
+      document.getElementById('confirmCancel').addEventListener('click', hideConfirm);
+      document.getElementById('confirmOk').addEventListener('click', function(){ if(pendingAction) pendingAction(); });
+      document.getElementById('confirmOverlay').addEventListener('click', function(e){ if(e.target.id==='confirmOverlay') hideConfirm(); });
+      setInterval(saveToLocal, 60000);
+      document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') saveToLocal(); });
+      window.addEventListener('pagehide', saveToLocal);
+      window.addEventListener('beforeunload', saveToLocal);
+    }, 800);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+# local build output — APKs live in Releases
+dist/
+_shots/
+
+# dependencies / android project generated locally
+node_modules/
+android/
+android_res/build/
+
+# os noise
+.DS_Store
+Thumbs.db
+*.log
+
+# apk build output
+*.apk
