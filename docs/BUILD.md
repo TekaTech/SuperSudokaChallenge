@@ -1,3 +1,5 @@
+> 注意：GitHub Pages 版本把遊戲檔案放在倉庫根目錄。要本地編譯時，先把 `index.html`、`manifest.json`、`icon-192.png`、`icon-512.png`、`icon.png` 複製到 `www/`（Capacitor 的 webDir）。
+
 # 挑戰吧 V1.8 - 最終本地編譯版 (NO-LOOP + NO-BLANK + Icon)
 
 這個包已經修好：

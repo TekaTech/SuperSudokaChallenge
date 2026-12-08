@@ -73,9 +73,9 @@
 ## 專案結構
 
 ```
-www/index.html        遊戲本體（單檔，約 200 KB）
-www/manifest.json     PWA manifest（可加至主畫面）
-www/icon*.png        圖示
+index.html            遊戲本體（單檔，約 200 KB，GitHub Pages 入口）
+manifest.json         PWA manifest（可加至主畫面）
+icon*.png             圖示（192 / 512 / 通用）
 assets/               README 用的截圖
 docs/BUILD.md        以 Capacitor + Gradle 自行編譯 APK 的步驟（不用 Android Studio）
 android_res/         Android 各密度圖示來源
