@@ -77,4 +77,4 @@
 
 *《挑戰吧》是一款 1000 關超難數獨。免費遊玩、可讀程式，不作商業用途。*
 
-[回主頁](README.md) · [線上試玩](https://tekatech.github.io/SuperSudokaChallenge/)
+[回主頁](README.md) · [線上試玩](https://tekatech.github.io/SuperSudokuChallenge/)

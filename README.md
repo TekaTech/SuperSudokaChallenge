@@ -6,7 +6,7 @@
 
 *A 1,000-level hard Sudoku game, in Traditional Chinese. Play in the browser or install the APK.*
 
-[**▶ 線上試玩**](https://tekatech.github.io/SuperSudokaChallenge/) · [**⬇ 下載 APK**](../../releases/latest) · [**讀故事**](STORY.md)
+[**▶ 線上試玩**](https://tekatech.github.io/SuperSudokuChallenge/) · [**⬇ 下載 APK**](../../releases/latest) · [**讀故事**](STORY.md)
 
 > **個人學習專案，非商業用途。** 可以玩、可以讀程式、可以拿去研究，但不可以轉售、打包進付費產品、或加廣告收費。條款見 [LICENSE](LICENSE)。
 
