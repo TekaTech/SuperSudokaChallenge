@@ -61,7 +61,7 @@
 
 ## 安裝 APK
 
-到 [最新版本](../../releases/latest) 下載 `Tiaozhanba-1.8.apk`（約 4.3 MB）。
+到 [最新版本](../../releases/latest) 下載 `Super-Sudoku.apk`（約 4.3 MB）。
 
 1. 把 APK 傳到手機。
 2. 點開，依提示允許「安裝未知來源應用程式」。
