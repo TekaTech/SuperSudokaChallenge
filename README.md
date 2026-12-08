@@ -1,4 +1,4 @@
-![挑戰吧](assets/banner.jpg?v=3)
+![挑戰吧](assets/banner-zh.jpg)
 
 # 挑戰吧 · 超難數獨
 
