@@ -1,4 +1,4 @@
-![挑戰吧](assets/menu.png)
+![挑戰吧](assets/banner.jpg)
 
 # 挑戰吧 · Tiaozhanba
 
