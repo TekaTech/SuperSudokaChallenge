@@ -1,14 +1,12 @@
 ![挑戰吧](assets/banner.jpg)
 
-# 挑戰吧 · Tiaozhanba
+# 挑戰吧 · 超難數獨
 
-**1000 關超難數獨。每一關只有一個解，每一關都不打算讓你輕鬆過。**
-
-*A 1,000-level hard Sudoku game, in Traditional Chinese. Play in the browser or install the APK.*
+**1000 關，每關只有一個解，每關都不打算讓你輕鬆過。全繁體中文，可以直接在網頁玩，也可以裝進手機。**
 
 [**▶ 線上試玩**](https://tekatech.github.io/SuperSudokuChallenge/) · [**⬇ 下載 APK**](../../releases/latest) · [**讀故事**](STORY.md)
 
-> **個人娛樂與學習專案，非商業使用（personal entertainment and learning only, not for commercial use）。** 免費遊玩、可讀程式、可自行編譯；不可轉售、不可放進付費產品、不可靠廣告或訂閱變現。條款見 [LICENSE](LICENSE)。
+> **個人娛樂與學習專案，非商業使用。** 免費遊玩、可讀程式、可自行編譯；不可轉售、不可放進付費產品、不可靠廣告或訂閱變現。條款見 [LICENSE](LICENSE)。
 
 ---
 
@@ -46,7 +44,7 @@
 
 | 選單 | 棋盤 | 筆記模式 |
 |---|---|---|
-| ![menu](assets/menu.png) | ![grid](assets/grid.png) | ![notes](assets/notes.png) |
+| ![選單畫面](assets/menu.png) | ![棋盤畫面](assets/grid.png) | ![筆記模式](assets/notes.png) |
 
 ---
 
@@ -57,36 +55,36 @@
 - **兩種開局**：`🎮 新遊戲`（清空進度，由第 1 關開始）、`🔥 挑戰極限`（清空進度，極限模式重來）
 - **計時器 + 深色模式**：右上角時鐘與月亮鍵，晚上玩不刺眼
 - **完全離線**：沒有連網需求，沒有廣告，沒有帳號
-- **繁體中文介面**，直式手機版面
+- **全繁體中文介面**，直式手機版面
 
 ---
 
 ## 安裝 APK
 
-到 [最新 Release](../../releases/latest) 下載 `Tiaozhanba-1.8.apk`（4.3 MB）。
+到 [最新版本](../../releases/latest) 下載 `Tiaozhanba-1.8.apk`（約 4.3 MB）。
 
 1. 把 APK 傳到手機。
 2. 點開，依提示允許「安裝未知來源應用程式」。
 3. 開啟 **挑戰吧**，進度會存在手機本機。
 
-- 套件名稱 `com.challenge.sudoku` · versionCode 18 · versionName 1.8.0
-- Android 5.1+（minSdk 22，targetSdk 33），直式版面
-- 簽名：Android debug key（**側載測試用**，不是商店上架版本；換簽名會導致無法覆蓋安裝）
-- 權限：只有 `INTERNET`（WebView 本身），沒有其他
+- 套件名稱 `com.challenge.sudoku` · 版本代號 18 · 版本名稱 1.8.0
+- Android 5.1 以上（`minSdk 22`、`targetSdk 33`），直式版面
+- 簽章：Android 偵錯金鑰（**側載測試用**，不是商店上架版本；換簽章會導致無法覆蓋安裝）
+- 權限：只有網路存取（WebView 本身需要），沒有其他
 
 ---
 
 ## 專案結構
 
 ```
-index.html            遊戲本體（單檔，約 200 KB，GitHub Pages 入口）
-manifest.json         PWA manifest（可加至主畫面）
+index.html            遊戲本體（單檔，約 200 KB，也是網頁版入口）
+manifest.json         加到手機主畫面用的設定檔
 icon*.png             圖示（192 / 512 / 通用）
 assets/               README 用的截圖
-docs/BUILD.md        以 Capacitor + Gradle 自行編譯 APK 的步驟（不用 Android Studio）
-android_res/         Android 各密度圖示來源
-setup-icon.js        把圖示複製進 Android 專案
-dist/                本機輸出的 APK（不進版控，改用 Release 附件）
+docs/BUILD.md         以 Capacitor 加 Gradle 自行編譯 APK 的步驟（不用 Android Studio）
+android_res/          Android 各尺寸圖示來源
+setup-icon.js         把圖示複製進 Android 專案
+dist/                 本機輸出的 APK（不進版控，改用線上發布附件）
 ```
 
 重新編譯 APK 的指令在 [docs/BUILD.md](docs/BUILD.md)。
@@ -95,12 +93,12 @@ dist/                本機輸出的 APK（不進版控，改用 Release 附件�
 
 ## 授權與聲明
 
-**個人娛樂與學習用途，非商業使用**（personal entertainment and learning only — not for commercial use）。
+**個人娛樂與學習用途，非商業使用。**
 
 - **可以做**：玩、裝在自己手機上、讀程式、複製或修改來學習／教學／寫文章、附出處分享截圖與心得。
 - **不可以做**：販售、上架收費商店、放進付費產品或付費課程、以廣告／內購／訂閱／付費牆變現、當作商業推廣素材。
 - **免責**：本專案按「現狀」提供，不附任何明示或暗示保證；作者不對使用本專案產生的索賠或損害負責。遊戲內容與題目純屬虛構，與任何真實機構、出版社或題庫無關。
 
-完整條款見 [LICENSE](LICENSE)；商業用途請先開 issue 詢問，預設不授權。
+完整條款見 [LICENSE](LICENSE)；商業用途請先在倉庫開一張問題單詢問，預設不授權。
 
 *寫給那些仍然相信「一格只能有一個答案」的人。*

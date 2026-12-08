@@ -79,6 +79,6 @@
 
 它有時用來打發三分鐘，多數時候用來把自己從一整天裡撈出來——世界縮小到 81 格，只剩對與錯，填完一格，還有八十格。
 
-**個人娛樂與學習用途，非商業使用**（personal entertainment and learning only — not for commercial use）。可以玩、可以讀程式；不可以販售、放進付費產品，或靠廣告與訂閱變現。條款見 [LICENSE](LICENSE)。
+**個人娛樂與學習用途，非商業使用。** 可以玩、可以讀程式；不可以販售、放進付費產品，或靠廣告與訂閱變現。條款見 [LICENSE](LICENSE)。
 
 [回主頁](README.md) · [線上試玩](https://tekatech.github.io/SuperSudokuChallenge/)
